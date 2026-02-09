@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","6500","Allure playwright Report6","chromium","2026-02-09","passed","2026-02-09","","Allure2.spec.ts","",""
+"","6939","Allure playwright Report","chromium","2026-02-09","passed","2026-02-09","","Allure.spec.ts","",""
+"","6870","Allure playwright Report4","chromium","2026-02-09","passed","2026-02-09","","Allure2.spec.ts","",""
+"","5356","Allure playwright Report2","chromium","2026-02-09","passed","2026-02-09","","Allure.spec.ts","",""
+"","5670","Allure playwright Report1","chromium","2026-02-09","passed","2026-02-09","","Allure.spec.ts","",""
+"","5611","Allure playwright Report5","chromium","2026-02-09","passed","2026-02-09","","Allure2.spec.ts","",""

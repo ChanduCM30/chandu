@@ -1,0 +1,2798 @@
+
+Day 1:
+Playwright Introduction -
+
+Playwright is an open-source test automation library initially developed by Microsoft.
+
+
+Playwright Test was created specifically to accommodate the needs of end-to-end testing.
+
+Playwright supports all modern rendering engines including Chromium, WebKit, and Firefox.
+
+Test on Windows, Linux, and macOS, locally or on CI, headless or headed with native mobile emulation of
+clear Google Chrome for Android and Mobile Safari.
+
+
+
+Some Advantages of Playwright -
+
+1- Easy Setup and Configuration
+
+2- Multi-Browser Support - Chromium browsers (Chrome, Edge), Webkit (Safari), and Firefox
+
+3- Multi-Language Support - Java Script / Type Script, Python, Java, .NET
+
+4- Types of Testing - Functional, End to End, API Testing and  Visual Regression Testing
+
+5- Built-in Reporters - List, Dot, Line, JSON, JUnit, HTML and Allure reports
+
+6- Parallel Browser Testing
+
+7- CI/CD Integration Support
+
+8- Various inbuilt tools like Codegen, Playwright Inspector, Trace Viewer
+
+Day 2:
+Installation of Playwright | Playwright Tutorials
+Pre-Requisite required -
+
+
+Visual Studio Code IDE - https://code.visualstudio.com/download
+
+Node JS Installation - https://nodejs.org/en/download
+
+
+Playwright Installation ways -
+
+1- Using Playwright Extension
+
+2- Using command npm init Playwright@latest
+
+3- Manual installation (Where we Setup new npm project and install Playwright Test as dependency and browsers)
+
+Day 3:
+
+async / await in JavaScript / TypeScript & Page fixture in Playwright | Playwright Tutorials
+
+await / async in Java Script / Type Script -
+
+await operator is used to wait for the promise, it allows us to wait until the promise has been completed before moving onto the next line.
+JavaScript require to use of the await keyword inside a function marked with an async keyword.
+
+Page Fixture -
+
+
+- The { page } argument tells Playwright Test to setup the page fixture and provide it to your test function.
+- Playwright Test will setup the page fixture before running the Test and tear it down after the test has finished.
+- Test fixtures are isolated between tests.
+
+
+
+🔑 One-line interview answer
+
+In Playwright, a Page Fixture is the page object or a custom page object that Playwright injects into tests and manages automatically.
+
+In Playwright, a Page Fixture is simply the page object that Playwright automatically provides to your test.
+
+You don’t create it. Playwright does. That’s why it’s called a fixture.
+
+✅ What exactly is page in Playwright?
+test('example test', async ({ page }) => {
+  await page.goto('https://example.com');
+});
+
+
+page = Page Fixture
+
+Playwright:
+
+launches the browser
+
+creates a new context
+
+creates a new page
+
+closes everything after the test
+
+All automatically ✔️
+
+🔹 Why is it called a Fixture?
+
+A fixture is:
+
+Something set up before a test and cleaned up after a test
+
+So page is:
+
+Set up before each test
+
+Isolated per test
+
+Destroyed after test
+
+🔹 Common Playwright fixtures
+Fixture	Meaning
+browser	    Browser instance
+context   	Browser context
+page	    Browser tab (Page Fixture)
+request	    API testing fixture
+
+🔑 One-line interview answers
+
+Promise: An object representing a future result of an async operation
+
+async: Marks a function as asynchronous and returns a Promise
+
+await: Waits for a Promise to resolve before continuing execution
+
+Day 4:
+
+Locator Method using Selectors (Xpath, CSS Selector, Text, Id) | Playwright Tutorials
+
+Locators
+
+
+locators represent a way to find element(s) on the page at any moment.
+locator can be created with the page.locator() method.
+
+Locator Method
+
+
+The method returns an element locator that can be used to perform actions on page / frame.
+
+
+Locator Method Usage
+
+page.locator(selector);
+page.locator(selector, options);
+
+Different Types of Selector
+
+Xpath - XPath is a technique to navigate through a page’s HTML structure.
+1 - //htmltag[@attribute=’attributeValue’]
+
+2 - //*[@attribute=’attributeValue’]
+
+
+
+Css Selectors - CSS Selectors are string patterns used to identify an element based on a
+combination of HTML tag, id, class, and attributes.
+
+1 - htmltag.classvalue / .classvalue
+
+2 - htmltag#idValue / #idValue
+
+3 - htmltag[attributeName=attributeValue] / [attributeName=attributeValue]
+
+
+Text
+1 - text=’textValue’  - Cases Sensitive Text
+
+2 - test=textValue  - Non Case Sensitive text
+
+
+
+id, data-testid, data-test-id, data-test, ………………….. and So on.
+1 - id/data-test-id/data-test=value
+
+Day 6:
+
+Locator Method usage with Options argument (Optional Argument) in Playwright | Playwright Tutorials
+
+Syntax -
+
+page.locator(selector, options);
+
+Different Type of Options -
+
+has Locator - Matches elements containing an element that matches an inner locator.
+
+hasNot Locator  - Matches elements that do not contain an element that matches an inner locator.
+
+hasText Locator - Matches elements containing specified text somewhere inside, possibly in a child or a descendant element.
+
+hasNotText locator - Matches elements that do not contain specified text somewhere inside, possibly in a child or a descendant element.
+Note - (Regular expressions are patterns used to match character combinations in strings.)
+
+
+
+Day 7:
+
+getBy methods in Playwright | Playwright Tutorials
+1 - getByLabel -
+
+Allows locating input elements by the text of the associated <label> or aria-labelledby element, or by the aria-label attribute.
+Accessible Rich Internet Applications (ARIA) is a set of roles and attributes that define ways to make web content and web applications more accessible to people with disabilities.
+Use this locator when locating form fields.
+
+2 - getByPlaceHolder -
+
+Allows locating input elements by the placeholder text.
+Use this locator when locating form elements that do not have labels but do have placeholder texts.
+
+3 - getByText - 
+
+Allows locating elements that contain given text.
+You can match by a substring, exact string, or a regular expression when using this method.
+It is recommended using text locators to find non-interactive elements like div, span, p, etc. For interactive elements like button, a, input, etc. use Role locator.
+
+4 - getByAltText -
+
+Allows locating elements by their alt text.
+Use this locator when your element supports alt text such as img and area elements.
+
+5 - getByTitle -
+
+Allows locating elements by their title attribute.
+Use this locator when your element has the title attribute.
+
+6 - getByRole -
+
+Allows locating elements by their ARIA role, ARIA attributes and accessible name.
+Accessible Rich Internet Applications (ARIA) is a set of roles and attributes that define ways to make web content and web applications more accessible to people with disabilities.
+Role locators include buttons, checkboxes, headings, links, lists, tables, and many more and follow W3C specifications for ARIA role, ARIA attributes and accessible name.
+It is recommend prioritizing role locators to locate elements, as it is the closest way to how users and assistive technology perceive the page.
+
+7 - getByTestId
+
+Locates an element based on it’s data-testid (Other attributes can be configured).
+You can also use test ids when you choose to use the test id methodology or when you can't locate by role or text.
+
+Day 8 :
+
+Assertions in Playwright | Playwright Tutorials
+What are Assertions - We can call assertions as verifications or checks which can be done in our tests, Playwright includes test assertions in the form of expect function.
+
+
+Type of Assertions - 
+
+Assertions are classified into 2 parts -
+
+        1 - Auto-retrying Assertions - These assertions will retry until the assertion passes, or the assertion timeout is reached. Note that retrying assertions are async, so you must await them.
+
+        2 - Non retrying Assertions - These assertions allow you to test any conditions, but do not auto-retry. Most of the time, web pages show information asynchronously, and using non-retrying assertions can lead to a flaky test.
+
+
+Note - Prefer auto-retrying assertions whenever possible.
+
+
+Commonly used Auto-retrying Assertions -
+
+
+await expect(locator).toHaveCount()  - To check Specific number of elements are present on the page or not.
+
+await expect(locator).toBeEnabled() - To check if element is enabled or not.
+
+await expect(locator).toBeDisabled() - To check if an element is disabled or not.
+
+await expect(locator).toBeVisible() - To check if an element is visible or not.
+
+await expect(locator).toBeHidden() - To check Element is hidden or not.
+
+await expect(locator).toHaveText(‘text’) - To check Element have specified text or not.
+
+await expect(locator).toHaveAttribute(‘attribute’, ‘AttributeValue’) - To check if the element have specified value of attribute
+
+await expect(locator).toHaveId(‘IdValue’) - To check if the element have specified value of id
+
+await expect(locator).toHaveClass(‘ClassValue’) - To check if the element have specified value of id
+
+await expect(page).toHaveURL(‘URLValue’) - To check if the page has specified URL or not
+
+        await expect(page).toHaveTitle(‘TitleValue’) -  To check if the page has specified Title or not
+
+
+
+Some Non retrying Assertions -
+
+expect(value).toBe() - Value is the same
+
+expect(value).toBeLessThan() - Number is less than
+
+
+Negative Matchers - we can expect the opposite to be true by adding a .not to the front of the matchers:
+
+Examples -
+
+expect(value).not.toEqual(0);
+
+await expect(locator).not.toHaveText('some text');
+
+
+Custom Expect Message -
+
+You can specify a custom error message as a second argument to the expect function.
+
+
+Examples -
+
+await expect(locator, ‘Custom Error Message’).not.toHaveText('some text');
+
+
+
+Soft Assertion -
+
+By default, failed assertion will terminate test execution. Playwright also supports soft assertions: failed soft assertions do not terminate test execution, but mark the test as failed.
+
+Exampless -
+
+expect.soft(value).not.toEqual(0);
+
+await expect.soft(locator).toHaveText('some text');
+
+**********************************************************************************
+
+Playwright has many options to configure how to yours tests are run. Options in Configuration fields
+1.testDir
+2.fullyParallel
+3.forbidOnly
+4.retries
+5.workers
+6.reporter
+7.Timeout
+8.expect with {timeout}
+9.use with{trace,headless}
+10.Project with names and use
+11.headless
+
+********************************************
+
+HTML Report generation with Screenshot, Videos, Retries and Trace Viewer | Playwright Tutorials
+
+HTML reporter produces a self-contained folder that contains report for the test run that can be served as a web page.
+The HTML report shows you a report of all your tests that have been run.
+It also shows that on which browser test ran.
+The HTML report also shows  how long the test took to run.
+Tests can be filtered by passed tests, failed, flakey or skipped tests.
+You can also search for a particular test.
+Clicking on a test will open the detailed view where you can see more information on your tests such as the errors, the test steps.
+We can also embed Screenshot, Videos and Trace Viewer into HTML report.
+We can also see retries details in HTML report.
+
+Ways to Generate HTML FIle -
+
+1- By Configuring into config.ts file
+
+2- By commane - npx playwright test --reporter=html
+
+
+
+Show Report -
+
+npx playwright show-report
+
+npx playwright show-report customFolderName
+
+********************************************
+Playwright Test Annotations | Playwright Tutorials
+
+Playwright Test supports test annotations to deal with failures, flakiness, skip, focus etc
+
+
+test.describe() - Declares a group of tests.
+
+
+test.only() - Declares a focused test. If there are some focused tests or suites, all of them will be run but nothing else.
+
+
+test.skip() - marks the test as irrelevant. Playwright Test does not run such a test. Use this annotation when the test is not applicable in some configuration.
+
+
+test.fixme() - Declares a test to be fixed, similarly to test(). This test will not be run.
+
+
+test.slow() - marks the test as slow and triples the test timeout.
+
+
+test.setTimeOut() - Changes the timeout for the currently running test. Zero means no timeout.
+
+
+test.fail() - Unconditionally marks a test as "should fail". Playwright Test runs this test and ensures that it is actually 
+failing. This is useful for documentation purposes to acknowledge that some functionality is broken until it is fixed.
+
+
+*******************************************************************
+
+Hooks (beforeEach, afterEach, beforeAll, afterAll) | Playwright Tutorials
+
+beforeEach -
+
+
+Syntax -
+
+test.beforeEach(hookFunction)
+
+test.beforeEach(title, hookFunction)
+
+
+beforeEach hook that is executed before each test.
+When called in the scope of a test file, runs before each test in the file.
+When called inside a test.describe() group, runs before each test in the group.
+ If multiple beforeEach hooks are added, they will run in the order of their registration.
+
+                
+
+
+afterEach -
+
+
+Syntax -
+
+test.afterEach(hookFunction)
+
+test.afterEach(title, hookFunction)
+
+
+afterEach hook that is executed after each test.
+When called in the scope of a test file, runs after each test in the file.
+When called inside a test.describe() group, runs after each test in the group.  
+If multiple afterEach hooks are added, they will run in the order of their registration.
+
+
+beforeAll -
+
+
+Syntax -
+
+test.beforeAll(hookFunction)
+
+test.beforeAll(title, hookFunction)
+
+
+beforeAll hook that is executed once per worker process before all tests.
+When called in the scope of a test file, runs before all tests in the file.
+When called inside a test.describe() group, runs before all tests in the group.
+If multiple beforeAll hooks are added, they will run in the order of their registration.
+
+afterAll -
+
+
+Syntax -
+
+test.afterAll(hookFunction)
+
+test.afterAll(title, hookFunction)
+
+
+afterAll hook is executed once per worker after all tests.
+When called in the scope of a test file, runs after all tests in the file.
+When called inside a test.describe() group, runs after all tests in the group.
+If multiple afterAll hooks are added, they will run in the order of their registration.
+
+
+**********************************************************************************************
+fill, pressSequentially and press methods | Playwright Tutorials
+
+locator.fill() - Using locator.fill() is the easiest way to fill out the form fields. It focuses the element and triggers an 
+input event with the entered text. It works for <input>, <textarea> and [contenteditable] elements.
+
+
+locator.pressSequentially() - The locator.pressSequentially() Type into the field character by character, as if it was a user
+ with a real keyboard.
+
+
+locator.press() -The  locator.press()The method focuses the selected element and produces a single keystroke. It accepts the
+ logical key names.
+
+Backquote, Minus, Equal, Backslash, Backspace, Tab, Delete, Escape,ArrowDown, End, Enter, Home, Insert, PageDown, PageUp, 
+ArrowRight,ArrowUp, F1 - F12, Digit0 - Digit9, KeyA - KeyZ, etc.
+
+***********************************************************************************************
+
+Click, Double Click, Right Click, and Programmatic Click | Playwright Tutorials
+
+Click - click() method  performs a simple human click on an element. -
+
+Syntax - locator.click()
+
+
+Double Click - dblclick() method performs a simple double click on an element. -  
+
+Syntax - locator.dblclick()
+
+
+Right Click / Context click -  click({button:’right’}) method performs a simple Right click on an element. -  
+
+Syntax - locator.click({button:’right’})
+
+
+Under the hood, Playwright will
+
+wait for element with given selector to be in DOM
+wait for it to become displayed, i.e. not empty, no display:none, no        visibility:hidden
+wait for it to stop moving, for Examples, until css transition finishes
+scroll the element into view
+wait for it to receive pointer events at the action point, for Examples, waits until element becomes non-obscured by other elements
+retry if the element is detached during any of the above checks
+
+
+Programmatic click - If you are not interested in testing your app under the real conditions and want to simulate the click by 
+any means possible, you can trigger the HTMLElement.click() behaviour via simply dispatching a click event on the element with 
+locator.dispatchEvent(‘click’)
+
+******************************************************************************
+
+Handle Radio button | Playwright Tutorials
+
+We need to use the locator.check() method to check the radio button with input[type=’radio’] elements.
+To check that radio button is checked or not we need to use toBeChecked() method with expect,
+await expect(locator).toBeChecked();
+
+============================================================================================================
+
+Handle Checkbox | Playwright Tutorials
+
+We need to use the locator.check() method to check the checkbox with input[type=checkbox] and [role=checkbox] elements.
+To check that checkbox is checked or not we need to use toBeChecked() method with expect,
+await expect(locator).toBeChecked();
+We need to use the locator.uncheck() method to uncheck the checkbox.
+
+
+*******************************************************************************************
+
+Handle Select Dropdown | Select one option | Playwright Tutorials
+
+We can Select one or multiple options in the <select> element with locator.selectOption().
+You can specify option, value, label or index to select.
+
+Syntex
+locator.selectOption(<value / label / visible text>)
+locator.selectOption({value:’value attribute’s value’})
+locator.selectOption({label:’label attribute’s value’}) // if label attribute is not there then visible text can be provided but if label attribute is there then visible text will not work here.
+locator.selectOption({index:’index value’})
+
+============================================================================================================
+
+Handle Multi Select Dropdown | Select Multiple options | Playwright Tutorials
+
+We can select Multiple options from the Multi Select dropdown with locator.selectOption().
+You can specify options by giving value, label or visible text within an array to select desired options.
+
+Syntax -
+
+locator.selectOption([‘Item1’, ‘Item2’, ‘Item3’])
+
+
+============================================================================================================
+
+Handle Dialogs or JavaScript Alerts | Alert, Confirm, Prompt | Playwright Tutorials
+
+By default, dialogs are auto-dismissed by Playwright, so you don't have to handle them, However, you can register a dialog handler before the action that triggers the dialog to either dialog.accept() or dialog.dismiss() it.
+
+When there is a page.on('dialog') listener present, it must either dialog.accept() or dialog.dismiss() the dialog - otherwise the page will freeze waiting for the dialog, therefore block further page execution until they are handled.
+
+
+============================================================================================================
+
+Handle iFrame / Frame | Playwright Tutorials
+
+A frame is used to embed another document within the current HTML document.
+
+A page can have additional frames attached with the iframe / frame tag (Note: The <frame> tag was used in HTML 4 to define one particular window (frame) within a <frameset> HTML tag. This tag is not supported in HTML5)
+
+
+Below Methods can be used to access the iFrame.
+
+page.frame(<name / url>) // Only name and URL can be given
+page.frameLocator(<Selector value>) // Locator like xpath, CSS, ID etc can be given
+
+
+============================================================================================================
+
+Handle New Page | New Tab | Child Window | Playwright Tutorials
+
+Isolated BrowserContext instance, created for each test. Since contexts are isolated between each other, every test gets a fresh environment, even when multiple tests run in a single Browser.
+Context won't share cookies/cache with other browser contexts.
+The page event on browser contexts can be used to get new pages that are created in the context.
+This can be used to handle new pages opened by target="_blank" links.
+
+// Start waiting for new page before clicking.
+
+const pagePromise = context.waitForEvent('page');
+
+await page.getByText('open new tab').click();
+
+const newPage = await pagePromise;
+
+await newPage.waitForLoadState();
+
+console.log(await newPage.title());
+
+
+
+============================================================================================================
+
+Page Object Models | POM | Playwright Tutorials
+
+Page Object Modesl, also known as POM, is a design pattern in test automation that creates an object repository for storing all locators.
+The page object will contain the representation of the page, and the services the page provides via methods.
+
+ 
+
+                                                   
+
+
+
+
+Examples below where we are not using POM
+
+
+
+
+
+Disadvantage if Not using POM
+
+There is no separation between the test method and the AUT’s locators
+The locators would be spread in multiple tests and would be difficult to maintain.
+
+Advantages of POM
+
+There is a clean separation between the test code and page-specific code, such as locators.
+There is a single repository for the services or operations the page offers rather than having these services scattered throughout the tests.
+Page Object is a Design Pattern that has become popular in test automation for enhancing test maintenance and reducing code duplication.
+The benefit is that if the UI changes for the page, the tests themselves don’t need to change, only the code within the page object needs to change.
+
+
+
+
+
+
+
+
+============================================================================================================
+
+Understanding of Custom Fixtures | Playwright Tutorials
+
+Introduction - 
+
+Playwright Test is based on the concept of test fixtures. Test fixtures are used to establish an environment for each test, giving the test everything it needs and nothing else. Test fixtures are isolated between tests.
+
+
+
+
+
+Creating Fixture -
+
+
+To create your own fixture, use test.extend() to create a new test object that will include it.
+Custom created fixtures can be used with POM and over before/after hooks.
+
+Type Of Fixture
+
+1 - Test Fixture - Test Fixture gets requested by test and gets rerun per test.
+
+2 - Worker Fixture - Worker fixture only runs once per worker.
+
+
+
+============================================================================================================
+
+Page Object Models with Fixtures | POM + Fixtures | Playwright Tutorials
+
+Page Object Models, also known as POM, is a design pattern in test automation that creates an object repository for storing all locators.
+Page Object Models Can be implemented with Fixtures, through that we would be minimising multiple page import and object creation in each test file for multiple pages.
+
+============================================================================================================
+
+Fixtures over BeforeEach / AfterEach hooks | Playwright Tutorials
+
+beforeEach hook that is executed before each test.
+afterEach hook that is executed after each test.
+Fixtures have a number of advantages over before/after hooks:
+
+Fixtures encapsulate setup and teardown in the same place so it is easier to write.
+Fixtures are reusable between test files - you can define them once and use them in all your tests. That's how Playwright's built-in page fixture works.
+Fixtures are on-demand - you can define as many fixtures as you'd like, and Playwright Test will setup only the ones needed by your test and nothing else.
+Fixtures are composable - they can depend on each other to provide complex behaviours.
+Fixtures are flexible. Tests can use any combination of the fixtures to tailor the precise environment they need, without affecting other tests.
+Fixtures simplify grouping. You no longer need to wrap tests in describes that set up environment, and are free to group your tests by their meaning instead.
+============================================================================================================
+
+Playwright Test Generator | Record Test Script | Playwright Tutorials
+
+Playwright comes with the ability to generate tests for you as you perform actions in the browser and is a great way to quickly get started with testing.
+Playwright will look at your page and figure out the best locator, prioritizing role, text and test id locators. If the generator finds multiple elements matching the locator, it will improve the locator to make it resilient that uniquely identify the target element.
+
+Method 1 - Using Playwright VS Code Extension
+
+
+Playwright will record your actions and generate the test code directly in VS Code.
+
+You can also generate assertions by choosing one of the icons in the toolbar and then clicking on an element on the page to assert against.
+
+
+
+'assert visibility' to assert that an element is visible
+'assert text' to assert that an element contains specific text
+'assert value' to assert that an element has a specific value
+
+Method  2 - Record  Using Command Line Interface (CLI) / Codegen
+
+
+npx playwright codegen
+
+Note : Playwright Test Generator / Playwright Codegen / Codegen  / Playwright Inspector  - Don’t get confused with these names.
+
+
+
+
+============================================================================================================
+
+Automatically Find Locator | Pick Locator | Playwright Tutorials
+
+With the Playwright Pick Locator option We can find the locator automatically rather than using HTML element’s properties from DOM to create it manually.
+
+Below are the following ways we can use the Pick Locator option.
+
+By Using Playwright extension for VS Code
+By Using Playwright Inspector Codegen tool
+Through UI Mode
+Through Trace Viewer
+
+Note -
+
+It is recommended to use the code generator to generate a locator, and then edit it as you'd like.
+Playwright will look at your page and figure out the best locator, prioritizing role, text and test id locators.
+If Playwright finds multiple elements matching the locator, it will improve the locator to make it resilient and uniquely identify the target element, so you don't have to worry about failing tests due to locators.
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================================================================
+
+Debug Test with Playwright VS Code Extension | Playwright Tutorials
+
+Debugging a test script is the process of finding and fixing errors in a script.
+With the VS Code extension you can debug your tests right in VS Code, see error messages, create breakpoints and live debug your tests.
+
+
+============================================================================================================
+
+Debug Test using Playwright Inspector | Playwright Tutorials
+
+Debugging a test script is the process of finding and fixing errors in a script.
+To debug all tests, run the Playwright test command followed by the --debug flag.
+npx playwright test --debug
+
+
+
+
+
+
+
+
+
+
+
+============================================================================================================
+
+Trace Viewer in Playwright | Playwright Tutorials
+
+Playwright Trace Viewer is a GUI tool that lets you explore recorded Playwright traces of your tests meaning you can go back and forward through each action of your test and visually see what was happening during each action.
+
+
+Ways to generate Playwright Trace -
+
+1-
+
+
+
+2 -
+
+
+
+
+
+
+
+
+
+
+
+3 -
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'on-first-retry' - Record a trace only when retrying a test for the first time.
+'on-all-retries' - Record traces for all test retries.
+'off' - Do not record a trace.
+'on' - Record a trace for each test. (not recommended as it's performance heavy)
+'retain-on-failure' - Record a trace for each test, but remove it from successful test runs.
+
+Different Sections in Trace -
+
+
+Actions - In the Actions tab you can see what locator was used for every action.
+
+
+Timeline - each trace records a screencast and renders it as a film strip.
+
+
+Snapshots - Playwright captures a set of complete DOM snapshots for each action.
+
+
+Source - As you hover over each action of your test the line of code for that action is highlighted in the source panel.
+
+
+Call - The call tab shows you information about the action such as the time it took, what locator was used, if in strict mode and what key was used.
+
+
+Log - See a full log of your test to better understand what Playwright is doing behind the scenes such as scrolling into view, waiting for element to be visible, enabled and stable and performing actions such as click, fill, press etc.
+
+
+Errors - If your test fails you will see the error messages for each test in the Errors tab.
+
+
+Console - See console logs from the browser as well as from your test.
+
+
+Network - The Network tab shows you all the network requests that were made during your test.
+
+
+Metadata - It will show you more information on your test such as the Browser, viewport size, test duration and more.
+
+
+Attachments - The "Attachments" tab allows you to explore attachments. If you're doing visual regression testing, you'll be able to compare screenshots
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================================================================
+
+UI Mode in Playwright | Playwright Tutorials
+
+UI Mode lets you explore, run and debug tests with a time travel experience with watch mode.
+
+We can see full trace of your tests and hover back and forward over each action to see what was happening during each step and pop out the DOM snapshot to a separate window for a better debugging experience.
+
+
+Command to Open UI Mode -
+
+
+npx playwright test --ui
+
+Different Sections in UI Mode-
+
+
+Watch Mode - Next to the name of each test in the sidebar you will find an eye icon. Clicking on the icon will activate watch mode which will re-run the test when you make changes to it.
+
+
+Actions - In the Actions tab you can see what locator was used for every action.
+
+
+Timeline - each trace records a screencast and renders it as a film strip.
+
+
+Snapshots - Playwright captures a set of complete DOM snapshots for each action.
+
+
+Source - As you hover over each action of your test the line of code for that action is highlighted in the source panel.
+
+
+Call - The call tab shows you information about the action such as the time it took, what locator was used, if in strict mode and what key was used.
+
+
+Log - To see a full log of your test to better understand what Playwright is doing behind the scenes such as scrolling into view, waiting for element to be visible, enabled and stable and performing actions such as click, fill, press etc.
+
+
+Errors - If your test fails you will see the error messages for each test in the Errors tab.
+
+
+Console - See console logs from the browser as well as from your test.
+
+
+Network - The Network tab shows you all the network requests that were made during your test.
+
+
+Metadata - It will show you more information on your test such as the Browser, viewport size, test duration and more.
+
+
+Attachments - The "Attachments" tab allows you to explore attachments. If you're doing visual regression testing, you'll be able to compare screenshots
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================================================================
+
+Save and Reuse Authentication state | Playwright Tutorials
+
+Playwright executes tests in isolated environments called browser contexts. By reusing authentication state tests can load existing authenticated state. This eliminates the need to authenticate in every test and speeds up test execution.
+
+Here we will authenticate once in the setup project, save the authentication state, and then reuse it to bootstrap each test already authenticated.
+We will create a new setup project in the config file and declare it as a dependency for all your testing projects.This project will always run and authenticate before all the tests. All testing projects should use the authenticated state as storageState.
+Reusing authenticated state covers cookies and local storage based authentication.
+
+Cookies - An HTTP cookie (web cookie, browser cookie) is a small piece of data that a server sends to a user's web browser. The browser may store the cookie and send it back to the same server with later requests. Typically, an HTTP cookie is used to tell if two requests come from the same browser—keeping a user logged in,
+
+
+Below are 3 different ways to Save / Preserve and  Reuse Authentication state.
+
+
+1-  By using Codegen command - Run codegen with --save-storage to save cookies and localStorage at the end of the session. This is useful to separately record an authentication step and reuse it later when recording more tests.
+
+
+2 - By using globalSetup - We can use the globalSetup option in the configuration file to set something up once before running all tests. Here it will authenticate once and reuses the authentication state in tests.
+
+
+3 - By using Dependencies - Project dependencies are a list of projects that need to run before the tests in another project run. With project dependencies, you define a project that runs before all other projects. This is the recommended way to configure global setup as with Project dependencies your HTML report will show the global setup, trace viewer will record a trace of the setup and fixtures can be used.
+
+
+Avoid authentication in some tests - We can reset storage state in a test file to avoid authentication that was set up for the whole project.
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+
+Avoid authentication is specific test only -
+
+await context.clearCookies();
+
+
+Note - Regardless of the authentication strategy you choose, you are likely to store authenticated browser state on the file system.
+
+It is recommended to create playwright/.auth directory and add it to your .gitignore.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+============================================================================================================
+
+Read Test data from JSON | Parameterize Tests | Playwright Tutorials
+
+Read data from a JSON file and use it in different tests.
+Parameterize  Tests with different sets of data.
+We need to import a json file by using the import name from “<filepath/filename.json>” and then we need to use name.propertykey name to access data.
+
+============================================================================================================
+
+Read Test data from CSV file | Parameterize Tests | Playwright Tutorials
+
+CSV file contains comma separated values
+The Playwright test-runner runs in Node.js, this means you can directly read files from the file system and parse them with your preferred CSV library.
+Here we are going to use The csv-parse package, which  is a parser converting CSV text input into arrays or objects.
+
+
+============================================================================================================
+
+Pass Test data as Fixtures | Playwright Tutorials
+
+When we pass data as a fixture then it  only supports one set of data hence we can not Parametrize our test.
+
+
+
+
+===================================================================================================
+
+Perform Mouse Hover action in Playwright | Playwright Tutorials
+
+To Hover over the matching element we need to use the hover method.
+
+await locator.hover();
+
+
+This method hovers over the element by performing the following steps:
+
+Wait for actionability checks on the element (it should be Visible, Stable and Receives Events), unless the force option is set.
+Scroll the element into view if needed.
+Use page.mouse to hover over the centre of the element, or the specified position.
+Wait for initiated navigations to either succeed or fail.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Drag & Drop Action in Playwright | Playwright Tutorials
+
+Drag the source element towards the target element and drop it.
+
+Approach 1 - Dragging manually, If you want precise control over the drag operation, use lower-level methods like locator.hover(), mouse.down() and mouse.up().
+
+Approach 2 - You can perform drag&drop operation with locator.dragTo(). This method will:
+
+Hover the element that will be dragged.
+Press the left mouse button.
+Move the mouse to the element that will receive the drop.
+Release left mouse button.
+
+// or
+
+
+ to  specify exact positions relative to the top-left corners of the elements:
+
+
+await source.dragTo(target, {
+
+ sourcePosition: { x: 34, y: 7 },
+
+ targetPosition: { x: 10, y: 20 },
+
+
+
+
+
+
+===================================================================================================
+
+Keyboard Actions in Playwright | Playwright Tutorials
+In Playwright, the press() method is used to simulate keyboard actions such as pressing single or multiple combinations of keys.
+
+Examples of Keys are -
+
+F1 - F12, Digit0- Digit9, KeyA- KeyZ, Backquote, Minus, Equal, Backslash, Backspace, Tab, Delete, Escape, ArrowDown, End, Enter, Home, Insert, PageDown, PageUp, ArrowRight, ArrowUp, etc.
+Following modification shortcuts are also supported: Shift, Control, Alt, Meta, ShiftLeft.
+If the key is a single character, it is case-sensitive, so the values a and A will generate different respective texts.
+
+Syntax  -
+
+await page.keyboard.press(<key>);
+
+await page.locator.press(<key>);
+
+
+===================================================================================================
+
+Upload File / Files using Playwright | Playwright Tutorials
+
+We can select input file/files for upload using the locator.setInputFiles() method.
+ locator.setInputFiles() will upload file / files on input element with the type as file.
+To upload multiple files we need to pass them as an array to the setInputFiles() method.
+To clear the uploaded files we need to pass an empty array to the setInputFiles() method.
+If you don't have an input element in hand (it is created dynamically), by using a corresponding waiting method upon action to upload file/files..
+
+Syntax -
+
+Single File Upload -
+
+locator.setInputFiles(“FileNameWithPath”);
+
+
+Upload Multiple Files -
+
+locator.setInputFiles([“File1Namewithpath”,“File3Namewithpath”,“File2Namewithpath” …..])
+
+    await page.goto("https://the-internet.herokuapp.com/upload");
+    const filePromise = page.waitForEvent('filechooser');
+    await page.locator('#drag-drop-upload').click();
+    const filechoose = await filePromise;
+    await filechoose.setFiles(["FilesUpload/File1.txt", "FilesUpload/File2.txt"])
+    await page.waitForTimeout(2000);
+
+===================================================================================================
+
+Tags in Playwright | Playwright Tutorials
+
+"Tag" refers to a label or identifier that is attached to a particular test. 
+
+
+Usage -
+
+Sometimes you want to tag your tests and then filter by tag in the test report.
+Or you might want to only run tests that have a certain tag.
+
+To tag a test, either add @tag-name to the test title, or  provide an additional details 
+object when declaring a test. Note that tags must start with @ symbol.
+
+
+You can run tests that have a particular tag with --grep command line option npx playwright test --grep=@tag
+
+you can skip the tests with a certain tag: by using command npx playwright test --grep-invert=@tag
+
+1️⃣ Adding tags to tests
+
+Tags are just strings (usually starting with @):
+
+test('admin login', { tag: ['@smoke', '@admin'] }, async ({ page }) => {
+  // test code
+});
+
+2️⃣ OR condition (default behavior)
+
+When you run tests with multiple --grep options, Playwright treats them as OR.
+
+npx playwright test --grep @smoke --grep @regression
+
+
+✔ Runs tests with @smoke OR @regression
+
+3️⃣ AND condition (regex lookaheads)
+
+To require both tags, use a regex with positive lookaheads:
+
+npx playwright test --grep "(?=.*@smoke)(?=.*@admin)"
+
+
+✔ Test must contain both @smoke AND @admin
+
+4️⃣ NOT condition
+
+Exclude tags using --grep-invert:
+
+npx playwright test --grep @smoke --grep-invert @wip
+
+
+✔ Runs @smoke tests except @wip
+
+5️⃣ Combine AND + OR + NOT
+
+Example:
+
+Run (smoke AND admin) OR regression, but NOT wip
+
+npx playwright test \
+  --grep "(?=.*@smoke)(?=.*@admin)|@regression" \
+  --grep-invert @wip
+
+6️⃣ Using tags in playwright.config.ts
+export default defineConfig({
+  grep: /@smoke/,
+  grepInvert: /@wip/
+});
+
+===================================================================================================
+
+Flexible Test Execution: Running Tests with Either or Both Tags in Playwright | Playwright Tutorials
+
+PowerShell Terminal is a command-line interface provided by Microsoft.
+
+Batch Terminal refers to the command prompt (cmd.exe) provided by Microsoft Windows.
+
+Bash Terminal is the default terminal on most Unix-based operating systems, including Linux and macOS.
+
+
+To run tests containing either tag (logical OR operator):
+
+
+Powershell Command -
+
+npx playwright test --grep --% "@tag1|@tag2|@tag3"
+
+
+Batch Command -
+
+npx playwright test --grep "@tag1|@tag2"
+
+
+
+Bash Command -
+
+npx playwright test --grep "@tag1|@tag2|@tag3"
+
+
+Run tests containing both tags (logical AND operator) using regex lookaheads:
+
+npx playwright test --grep "(?=.*@tag1)(?=.*@tag2)(?=.*@tag3)"
+
+
+
+
+
+
+===================================================================================================
+
+Annotate Test in Playwright | Playwright Tutorials
+Annotation is a way of adding some extra information into the test.
+If you would like to annotate your tests with something more substantial than a tag.you can do that when declaring a test.
+Annotations have a type and a description for more context, and will be visible in the test report.
+Syntax -
+
+
+import { test, expect } from '@playwright/test';
+
+
+test('test login page', {
+
+ annotation: {
+
+   type: 'issue',
+
+   description: 'https://github.com/microsoft/playwright/issues/23180',
+
+ },
+
+}, async ({ page }) => {
+
+ // ...Test Script Code
+
+});
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Visual Testing in Playwright | Visually Compare Screenshot | Playwright Tutorials
+
+Playwright Test includes the ability to produce and visually compare screenshots using
+await expect(page).toHaveScreenshot().
+
+On first execution, Playwright test will generate reference screenshots. Subsequent runs will compare against the reference.
+When you run the test for the first time, the test runner will say:Error: A snapshot doesn't exist at <Folder name>/<FileName>.png, writing actual.
+Playwright Test uses the pixelmatch library which is  pixel-level image comparison library.
+
+Options -
+
+
+fullPage
+maxDiffPixels
+maxDiffPixelRatio
+mask
+stylePath
+
+Apart from screenshots, you can use expect(value).toMatchSnapshot(snapshotName) to compare text or arbitrary binary data.
+To Update the reference screenshots use command - npx playwright test --update-snapshots
+
+Basic page screenshot
+
+Take a screenshot of the whole page.
+
+import { test } from '@playwright/test';
+
+test('take a page screenshot', async ({ page }) => {
+  await page.goto('https://example.com');
+
+  await page.screenshot({ path: 'screenshots/page.png' });
+});
+
+
+📌 This captures only the visible viewport by default.
+
+Full-page screenshot (scrolls the page)
+await page.screenshot({
+  path: 'screenshots/full-page.png',
+  fullPage: true,
+});
+
+
+Great for long pages, docs, dashboards, etc.
+
+Screenshot of a specific element
+
+Super useful for UI assertions.
+
+const button = page.locator('#submit-button');
+await button.screenshot({ path: 'screenshots/button.png' });
+
+
+You can also do it inline:
+
+await page.locator('.card').screenshot({
+  path: 'screenshots/card.png',
+});
+
+
+
+===================================================================================================
+
+Introduction of API | Rest API | GET | POST | PUT | Delete | Playwright Tutorials
+
+API Stands for Application Programming Interface.
+It is a set of Rules and Protocols that defines how 2 Software Programs or Systems can communicate with each other.
+API acts as Intermediary between 2 systems & allows them to exchange data  and functionality.
+
+
+
+
+Rest API  -
+
+Most common APIs are Rest API.
+Rest provide some rules and regulations to create API.
+Playwright can be used to get access to the REST API of your application.
+
+BaseURL - the base URL (Uniform Resource Locator) is the starting point for accessing the API's resources. The base URL typically includes the protocol (e.g., HTTP or HTTPS), domain name and optionally a version.
+
+Examples -
+
+https://api.thecatapi.com/v1/
+
+https://restful-booker.herokuapp.com/
+
+
+Resources - Resources refers to a specific endpoint or collection of data within the REST API .
+
+Examples -
+
+https://api.thecatapi.com/v1/images/
+
+https://api.thecatapi.com/v1/breeds/
+
+https://restful-booker.herokuapp.com/booking/
+
+
+Path parameters are variables within the path of a URL that are used to identify specific resources or elements.
+
+Path parameters are commonly used in RESTful APIs to identify specific resources or perform operations on those resources.
+
+Examples -
+
+https://api.thecatapi.com/v1/images/{imageid} - https://api.thecatapi.com/v1/images/BkIEhN3pG - In this request, BkIEhN3pG is the value provided for the imageid path parameter.
+
+https://restful-booker.herokuapp.com/booking/:id - https://restful-booker.herokuapp.com/booking/1
+
+
+Sub Resource and it’ Path Parameter - In RESTful API design, resources can have hierarchical relationships, where one resource may be considered a sub-resource of another. For Examples, in a blogging API, a blog post resource might have sub-resources such as comments, likes, or tags.
+
+Examples - https://api.thecatapi.com/v1/images/{image_id}/breeds/{breed_id}
+
+https://api.thecatapi.com/v1/images/search
+
+
+Query Parameter - Query parameters are additional parameters added to the end of a URL that provide supplementary information to a server when making a request. They are typically used to filter, sort, paginate, or customize the response data returned by the server.
+
+Examples -
+
+https://api.thecatapi.com/v1/images?limit=10
+
+https://api.thecatapi.com/v1/images?limit=10&page=0&order=DESC
+
+https://restful-booker.herokuapp.com/booking?firstname=sally&lastname=brown
+
+
+End Points - endpoints are the URLs that represent specific resources or services in a web application or API.
+
+Examples -
+
+BaseURL + Resource  + Query and/or Path Params
+
+
+Header - headers are additional information sent along with an HTTP request or response.Headers provide metadata about the request or response, such as the content type, authentication credentials,and more.
+
+
+Body- In REST API design, the "body" refers to the payload of an HTTP request or response. It contains the data being sent from the client to the server in a request (i.e Request body) or from the server to the client in a response (i.e Response body).
+
+
+HTTP methods are used to define the actions or operations that can be performed on resources.  (CRUD Operation)
+
+Post - Used to create new resources on the server. C
+
+Get - Used to retrieve data from Server. R
+
+Put - Used to Update existing resources on the server. U
+
+Delete - Used to remove resources from the server. D
+
+
+Status Code -
+
+status codes are standardized numerical codes returned in the HTTP response header to indicate the outcome of a client's request to the server.
+
+Here are a few common status codes used in RESTful APIs:
+
+200 OK: The request was successful.
+
+201 Created: The request has been fulfilled, and a new resource has been created.
+
+400 Bad Request: The request could not be understood by the server due to malformed syntax or other client-side errors.
+
+401 Unauthorized: The request requires authentication, and the client's credentials are missing or invalid.
+
+404 Not Found: The requested resource could not be found on the server.
+
+500 Internal Server Error: The server encountered an unexpected condition that prevented it from fulfilling the request.
+
+
+
+
+
+==================================================================================================
+
+Get Call For API Testing | Playwright Tutorials
+
+API testing is crucial for ensuring the smooth functioning and overall quality of web applications that rely on Application Programming Interfaces (APIs).
+It checks if the API delivers the correct data in the expected format when provided with valid inputs.
+API Testing also involves invalid inputs to ensure the API handles errors gracefully and returns appropriate messages.
+
+
+Get Call -
+
+A GET call in an API (Application Programming Interface) is a specific type of HTTP request method used to retrieve data from a server.
+When you make a GET call, you are essentially asking the server for information. The server responds by sending back the requested data in the response body.
+The data format can vary depending on the API, but common formats include JSON (JavaScript Object Notation) and XML (Extensible Markup Language).
+
+Components to use -
+
+BaseURL + Resource  + Query and/or Path Params
+Header (if required)
+
+4 Ways to Provide baseURL -
+
+With HTTP Method.
+By using request context in Test block
+By Using request context in with beforeAll
+In Playwright.config.ts file
+
+Assertions -
+
+
+ expect(resp.status()).toBe(200);
+expect(resp.OK()).toBeTruthy();
+ expect(await resp.json()).toMatchObject({
+        firstname: 'Jane',
+
+        lastname: 'Doe',
+
+        totalprice: 111,
+
+        depositpaid: true,
+
+        bookingdates: { checkin: '2018-01-01', checkout: '2019-01-01' },
+
+        additionalneeds: 'Extra pillows please'
+
+      })
+
+
+expect((await resp.json()).firstname).toBe("Jane1")
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Post Call For API Testing | Playwright Tutorials
+POST Call -
+
+A Post Call in an API refers to a specific type of HTTP request method used to send data to a server.
+ POST requests are primarily used to create or update data on the server.
+When you make a POST call, you send data along with the request in the request body. This data is usually formatted in a structured way, such as JSON (JavaScript Object Notation) or XML (Extensible Markup Language).
+
+Components to use -
+
+BaseURL + Resource
+Header (if required)
+Body (data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Put Call For API Testing | Playwright Tutorials
+
+A PUT call in an API is a type of HTTP request used to update an existing resource or create a new resource if it does not already exist.
+A PUT request replaces the entire resource at the targeted location. It's not for partial updates. If you only need to update a specific part of a resource, consider using a PATCH request instead.
+When you make a PUT call, you send data along with the request in the request body. This data is usually formatted in a structured way, such as JSON (JavaScript Object Notation) or XML (Extensible Markup Language).
+
+Components to use -
+
+BaseURL + Resource
+Header (if required)
+Body (data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Pass Request Body / Request  Payload Using JSON file | Patch Call Introduction | Playwright Tutorials
+
+The request body is the part of the HTTP request that contains the data being sent to the server. This data can be in various formats, such as JSON, XML, etc.
+
+The request body is typically used with certain HTTP methods:
+
+POST: To create / update a new resource on the server.
+PUT: To create /  update an existing resource. ( replaces the entire resource at the targeted location)
+PATCH: To partially update an existing resource.(PATCH is used to apply partial updates to a resource, meaning that only the fields that need to be changed are sent in the request body. PUT is used to replace the entire resource with a new representation, meaning that all the fields of the resource are sent in the request body)
+DELETE: Occasionally used to send additional data for resource deletion.
+
+
+
+
+
+
+===================================================================================================
+
+Delete Call For API Testing | Playwright Tutorials
+In API testing, the DELETE call is used to remove resources from a server.
+Testing the DELETE method is crucial to ensure that the API correctly handles the deletion of resources and that appropriate responses are returned.
+After the DELETE request, attempt to retrieve the resource using a GET request to ensure it no longer exists.
+Syntax - request.delete();
+
+Common Status Code on deletion  - 
+
+200 OK or 204 No Content (if the deletion was successful)
+404 Not Found if the resource does not exist.
+405 Method Not Allowed response, it indicates that the server knows the request method, but the target resource doesn't support this method.
+
+
+
+
+ ===================================================================================================
+
+Fetch and Validate API Response headers in Playwright | Playwright Tutorials
+
+Response headers are a vital part of communication in an API (Application Programming Interface). They act like messengers carrying additional information about the response sent back by the server in response to your API request.
+
+
+headers() and headersArray() methods can be used to fetch header details of response.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Generate and Use Basic Authentication Token for API Testing with Playwright | Playwright Tutorials
+
+Authentication in APIs is a critical aspect of security, ensuring that only authorized users can access or manipulate the resources provided by the API.
+
+There are several common methods for API authentication, like API Keys, Basic Authentication, OAuth, OAuth 2.0, JWT, Bearer token , etc.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ===================================================================================================
+
+Execute Test in Multiple Environments with Playwright | Handle Multiple Environments | Playwright Tutorials
+
+Handling multiple environments with Playwright lets you run tests on different setups like development, staging, UAT, production etc.
+
+
+Mainly we would require the Dotenv package to handle multiple Environments.
+We would also be using Cross-env package, The cross-env package for Node.js helps manage environment variables across platforms and operating systems. It ensures (more or less) consistent behaviour across different platforms by setting environment variables regardless of the operating system
+
+Batch Terminal refers to the command prompt (cmd.exe) provided by Microsoft Windows.
+
+PowerShell Terminal is a command-line interface provided by Microsoft.
+
+Bash Terminal is the default terminal on most Unix-based operating systems, including Linux and macOS.’
+
+
+Commands to execute test with Specific environment on different terminals -
+
+Batch (cmd) Terminal -
+
+set <var_name> = <value>
+
+npx playwright test
+
+
+PowerShell Terminal -
+
+        $env:<var_name>=’<value>’;
+
+        npx playwright test
+
+
+Bash Terminal -
+
+        <var_name>=value npx playwright test
+
+
+ ===================================================================================================
+
+In Built Reporters | List, Line, Dot, HTML,Blob, Json, Junit, Github Reporters | Playwright Tutorials
+
+Playwright Test comes with a few built-in reporters for different needs and ability to provide custom reporters.
+
+All built-in reporters show detailed information about failures, and mostly differ in verbosity for successful runs.
+
+
+List Reporter - List reporter is default reporter (except on CI where the dot reporter is default). It prints a line for each test being run.
+
+
+Line Reporters - Line reporter is more concise than the list reporter. It uses a single line to report the last finished test, and prints failures when they occur. Line reporter is useful for large test suites where it shows the progress but does not spam the output by listing all the tests.
+
+
+Dot Reporter - Dot reporter is very concise - it only produces a single character per successful test run. List reporter is default (except on CI where the dot reporter is default).
+
+
+
+
+HTML Reporter - HTML reporter produces a self-contained folder that contains report for the test run that can be served as a web page.
+
+
+Blob reporter​ - Blob reports contain all the details about the test run and can be used later to produce any other report.
+
+
+JSON reporter​ –JSON reporter produces an object with all information about the test run.Most likely you want to write the JSON to a file. When running with --reporter=json, use PLAYWRIGHT_JSON_OUTPUT_NAME environment variable.
+
+
+JUnit reporter​ - JUnit reporter produces a JUnit-style xml report. Most likely you want to write the report to an xml file.When running with --reporter=junit, use PLAYWRIGHT_JUNIT_OUTPUT_NAME environment variable:
+
+
+
+GitHub Actions annotations​ - You can use the built in github reporter to get automatic failure annotations when running in GitHub actions.
+
+
+Reporters on CI​ - You can use different reporters locally and on CI. For example, using concise 'dot' reporter avoids too much output. This is the default on CI.
+
+import { defineConfig } from '@playwright/test';
+
+
+export default defineConfig({
+
+ // Concise 'dot' for CI, default 'list' when running locally
+
+ reporter: process.env.CI ? 'dot' : 'list',
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ===================================================================================================
+
+Allure Report in Playwright with Screenshot, Videos, Trace Viewer and Retries | Playwright Tutorials
+By integrating Allure with Playwright, users can leverage Allure's powerful reporting capabilities to enhance the visibility and analysis of their test results.
+
+
+1 - Installation of allure-playwright and allure-commandline package -
+
+npm install allure-playwright
+
+
+npm install -g allure-commandline --save-dev  
+
+(Forgot to mention this command in Video - Don’t forget to install it)
+
+
+2 - Generate Allure Result files - 
+
+
+Generate Allure Result files through command line -
+
+
+Generate result files in default allure-results folder -
+
+npx playwright test --reporter=allure-playwright
+
+
+
+
+Generate result files in specified folder -
+
+
+CMD or command prompt (for Windows) -
+
+set ALLURE_RESULTS_DIR=ResultFolderName
+
+ npx playwright test —reporter=allure-playwright
+
+
+Powershell Terminal (for Windows) -
+
+$env:ALLURE_RESULTS_DIR=”ResultFolderName”; npx playwright test   --reporter=allure-playwright
+
+
+Bash Terminal (for Mac / Linux) -
+
+ALLURE_RESULTS_DIR=ResultFolderName npx playwright test  --reporter=allure-playwright
+
+
+
+Generate Allure Result files through Playwright.config.ts file -
+
+
+Generate result files in default allure-results folder -
+
+ reporter:”allure-playwright”
+
+
+Generate result files in specified folder -
+
+ Reporter:[[”allure-playwright”, {outputFolder : ResultFolderName}]]
+
+
+3 - Generate Allure Report files - 
+
+
+Generate Allure Report files-
+
+
+Generate Report files in default allure-report folder
+
+allure generate ResultFolderName --clean
+
+
+If want to generate Allure Report files as Single HTML file -
+allure generate allure-results --clean --single-file
+
+
+
+Generate Report files in specified  folder -
+
+allure generate ResultFolderName -o ReportFolderName --clean
+
+
+
+Note - To Overwrite the old report files it’s better to add --clean at the end , when you are generating report files from results files.
+
+4 - Open Allure Report from Report Files -
+
+allure open ReportFolderName
+
+
+Alternate Step - Generate Allure Report files and Open Report in single command (Skip Step 3 and 4)
+
+allure serve ResultFolderName
+
+
+Other Points -
+
+We need to set values for screenshot, video, trace keys in the playwright config file to show it with allure report.
+On Adding retries values more than zero in playwright config file, retries execution details will appear with allure report.
+
+If you Just Interested in generating Allure Report . Just provide below command -
+
+
+1 - Install allure-playwright  (Require Only first time for setup) -    npm install allure-playwright
+
+2 - Install allure-commandline  - npm install -g allure-commandline --save-dev
+
+3 - Generate Allure Results files -     npx playwright test --reporter=allure-playwright
+
+4 - Generate Allure Report files and Open Report - allure serve allure-results
+
+
+
+
+
+
+
+
+
+
+
+
+
+ ===================================================================================================
+
+Push Code to Github | Clone Repository | Playwright Tutorials
+GitHub is a web-based platform that provides hosting for Git repositories, Git provides a robust framework for managing code changes, facilitating collaboration, and maintaining a reliable history of your project's development.
+
+Version Control: Git keeps track of every change made to the codebase, allowing you to view historical changes and  revert to previous versions.
+Collaboration: Git allows multiple developers to work on the same project simultaneously.
+Branching and Merging: Git enables branching, which allows you to work on new features or fixes in isolated environments. Once the work is complete, these branches can be merged back into the main codebase.
+Backup and Recovery: Storing code in Git provides a backup of your work. If a local machine fails or data is lost, you can recover the code from the remote Git repository.
+Code Review: Git supports code review workflows where changes can be reviewed and approved before being integrated into the main project. This process improves code quality and ensures standards are met.
+Audit Trail: Git maintains a detailed history of changes, including who made each change and why.
+Distributed Development: Git is a distributed version control system, meaning every developer has a full copy of the code repository. This decentralization enhances redundancy and ensures that development can continue even if the central repository is unavailable.
+
+GitHub HTTPS refers to using the Hypertext Transfer Protocol Secure (HTTPS) to interact with your GitHub repositories.
+GitHub SSH is a method of securely connecting to your GitHub account using the Secure Shell Protocol (SSH). Instead of relying on usernames and passwords, SSH uses a pair of cryptographic keys.
+
+
+Git Commands to Push Code  -
+
+git init
+
+This initializes a new Git repository in the current directory. It creates a hidden .git directory where all the Git configuration and repository data will be stored.
+git add .
+
+This stages all the changes (new files, modified files, deleted files) in the current directory and its subdirectories for the next commit. The . is a shorthand for "the current directory".
+Or
+
+git add <filename>
+
+This stages the specified file (<filename>) for the next commit. Replace <filename> with the actual name of the file you want to add. If you want to add all files, you can use git add .
+git commit -m "any comment"
+
+This creates a new commit with the staged files. The -m option allows you to specify a commit message inline.
+Note -
+
+For the first time git User you can see the message “Author identity unknown” on committing the code for the first time .
+
+You can set your identity (Email and Name) by providing below commands -
+
+  git config --global user.email "you@example.com"
+
+git config --global user.name "Your Name"
+
+git branch -M main
+
+This command renames the current branch to main. The -M flag forces the rename if a branch with the new name already exists.
+
+git remote add origin https://github.com/Wish-Infinite/PracticeRepository.git
+
+or
+
+git remote add origin git@github.com:Wish-Infinite/PracticeGit4.git
+
+This adds a new remote repository named origin. The URL provided is the location of the remote repository on GitHub. This allows you to push and pull changes to and from the remote repository.
+git push -u origin main
+
+This pushes the commits from your local main branch to the main branch in the remote repository (origin). The -u flag sets origin/main as the default upstream branch, so future git push commands can be run without specifying the remote and branch.
+
+git pull origin main
+
+This  is used to fetch and integrate changes from a remote repository into your local branch.
+
+Clone Repository -
+
+Git clone <repository URL>
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+===================================================================================================
+
+Raise PR in Github | How to Create | Review | Merge Pull Request | Playwright Tutorials
+What is a Pull Request?
+
+In GitHub, a pull request (often known as PR) is a way to propose changes to the codebase. It’s like saying, “Hey, I’ve made these changes, can you please review them and, if everything looks good, merge them into the main project /  branch?”
+
+How Does a Pull Request Work?
+
+Create a Branch: You start by creating a new branch, which is basically a separate version of the project where you make your changes. This allows you to work on your updates without affecting the main project.
+Make Changes: You then make your changes on this branch. It could be fixing a bug, adding a new feature, or improving documentation.
+Add & Commit Your Changes: Once you’re happy with your changes, you commit them. A commit is like saving your work with a note explaining what you did.
+Push to GitHub: Next, you push your changes from your local machine to GitHub. This means you upload your branch with the changes to the repository on GitHub.
+Create a Pull Request: Now, you go to GitHub and create a pull request. You describe what changes you’ve made, why they’re necessary, and ask for feedback or approval to merge these changes into the main branch.
+Review Process: Others on your team will review the pull request. They might leave comments, suggest changes, or approve it if everything looks good.
+Merge the Pull Request: Once everyone is happy with the changes, the pull request is merged. This means your changes are now part of the main project.
+
+
+
+
+        
+
+git branch branchName
+git checkout branchName
+
+Or
+
+
+git checkout -b branchName
+
+git add.
+git commit -m “any comment”
+git push origin branchName
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+==================================================================================================
+
+CI using GitHub Actions | Continuous Integration | CICD | Playwright Tutorials
+What is CI/CD?
+
+CI (Continuous Integration): "It’s the practice of automating the integration of code changes from multiple contributors into a project / codebase."
+CD (Continuous Delivery/Deployment): "This takes it a step further by automating the delivery of the integrated code to production."
+Steps -
+
+Create Yaml File -
+Install / Reinstall Playwright using common npm init playwright@latest
+Install / Reinstall Playwright using Playwright VS Code extension
+Manually Create Yaml file at .github/workflows location in project folder
+Playwright.config.ts file configurations.
+Job execution on Github Actions when user Push Code / Raise PR / Merge Code
+Report Generation
+
+
+
+
+
+
+
+
+
+
+
+==================================================================================================
+
+CI using Jenkins | Jenkins Setup & Integration with Local Playwright Project | Playwright Tutorials
+What is CI/CD?
+
+CI (Continuous Integration): "It’s the practice of automating the integration of code changes from multiple contributors into a project / codebase."
+CD (Continuous Delivery/Deployment): "This takes it a step further by automating the delivery of the integrated code to production."
+Jenkins can be integrated with Playwright with 2 ways .
+
+Without using pipeline  
+By using Pipeline (Jenkins supports Docker agents for pipelines.)
+Important Steps -
+
+Install Prerequisites - NodeJS, Java , Jenkins
+Create Test Script and Configure playwright.config.ts
+Create Jenkins Job.
+Provide Build steps
+Configure HTML Report with Jenkins
+Execute build Manually
+Verify Generated report and log.
+Trigger build periodically
+Parameterize Jenkins job (If Required)
+To Configure HTML report  - System.setProperty("hudson.model.DirectoryBrowserSupport.CSP", "")
+
+Note - If you want to use Jenins.war file rather then installing jenkins using jenkins.exe, then You can use the java -jar jenkins.war --httpPort=8080 command to run the file.(As explained in Video)
+
+==================================================================================================
+
+CI using Jenkins | Jenkins Integration with Playwright Git Repository | Ngrok | Playwright Tutorials
+Webhooks: "A webhook is a way for an application, like GitHub, to send real-time updates to another application, such as Jenkins. For example, when a developer pushes code to GitHub, a webhook can trigger a Jenkins job automatically."
+
+
+SCM Polling: "Polling SCM stands for 'Source Code Management' polling. Instead of waiting for a webhook, Jenkins periodically checks (or polls) GitHub to see if any code changes were made and then triggers a job if there’s a new commit."
+
+
+ngrok: "Since Jenkins might be running locally, ngrok allows us to expose the local Jenkins server to the internet so that GitHub can communicate with it through the webhook."
+
+
+NGROK Setup Steps-
+
+Download Ngrx for Windows.
+Extract ngrok at any location.
+Open CMD at the same location.
+ngrok config add-authtoken <auth token> (Signup on ngrox website to get token)
+ngrok http http://localhost:8080
+
+
+
+ 
+
+
+
+
+==================================================================================================
+
+CI using Azure DevOps| Continuous integration | Azure Repo | Github Repo | Playwright Tutorials
+Azure DevOps is a cloud-based platform by Microsoft that provides tools for the entire software development lifecycle. It includes features like Azure Repos for code versioning, Azure Pipelines for Continuous Integration and Continuous Delivery (CI/CD), Azure Boards for project management, Azure Test Plans for testing, and Azure Artifacts for package management. It helps teams collaborate, automate workflows, and deploy applications efficiently.
+In Azure DevOps, a pipeline is a set of automated processes that help to build, test, and deploy code consistently across different environments. Pipelines automate the process of delivering software, ensuring continuous integration (CI) and continuous delivery (CD) practices are followed,
+It triggers automatically when new code is pushed to the repository, ensuring the codebase is always in a releasable state.
+
+Important Steps -
+
+Azure Devops Initial setup.
+Create Azure Git  Repository and Push Playwright Code on Azure Repo
+Azure Devops Pipeline Setup
+Run Azure DevOps Pipeline using Azure Git Repo (Manually / Automatically on Push)
+Run Azure DevOps Pipeline using Github Repository (Manually / Automatically on Push)
+Add Playwright HTML Reporter into Azure pipeline
+Integrate Junit Reporter with Azure Pipeline
+Parametrize Pipeline using Variables
+Schedule Trigger (Through YAML / Through Triggers UI)
+Build on Another Build completion
+
+
+
+
+==================================================================================================
+
+How to Encrypt and Decrypt Sensitive Data in Playwright Using CryptoJs | Playwright Tutorials
+Credential encryption is essential in automation testing to ensure the security and confidentiality of sensitive data.
+Automation tests often involve sensitive information such as login credentials, API keys, or tokens. Encrypting these ensures they are not exposed to unauthorized access, especially in shared environments like CI/CD pipelines. That’s why we should never hardcode raw credentials or encryption keys in our test scripts.
+We can use a library like CryptoJS to handle encryption and decryption of credentials.
+The AES module of crypto-js is used for Advanced Encryption Standard (AES) encryption and decryption. AES is A widely used, secure encryption algorithm.
+Prerequisite -
+
+npm i crypto-js
+
+npm i - –save-dev @types/crypto-js
+
+
+Steps -
+
+1 - Install Prerequisites.
+
+2 - Encrypt, Decrypt and Use the Credentials .
+
+3 - Create Utility function to Encrypt and Decrypt (Optional)
+
+4 - Save Encrypted credentials (Test File / .env file / Json File etc ).
+
+5 - Read Encrypted Credentials.
+
+6 - Decrypt the Credentials.
+
+7 - Use Decrypted credentials in script.
+
+
+
+
+Commands to set  Secure key through different terminals -
+
+
+Batch (cmd) Terminal -
+
+set <var_name> = <value>
+
+npx playwright test
+
+
+PowerShell Terminal -
+
+        $env:<var_name>=’<value>’;
+
+        npx playwright test
+
+
+Bash Terminal -
+
+        <var_name>=value npx playwright test
+
+
+
+
+
+==================================================================================================
+
+
+
+
+
+Top Playwright CLI Commands You Must Know! | Playwright Tutorial
+
+Playwright CLI (Command-Line Interface) is a powerful command-line tool provided by the Playwright framework to facilitate various tasks related to test automation. It serves as an interface to create, debug, and manage Playwright projects efficiently.
+
+
+Playwright Installation -  Playwright Tutorial | Installation of Playwright
+
+npm init playwright@latest
+
+
+Playwright Browser Installation -
+
+npx playwright install
+
+
+Update Playwright -
+
+npm install -D @playwright/test@latest
+
+
+Run all the Tests -
+
+npx playwright test
+
+
+Run Specific Test -
+
+npx playwright test tests/PlaywrightCLIPractice1.spec.ts
+
+npx playwright test PlaywrightCLIPractice1.spec.ts
+
+npx playwright test Practice
+
+
+Run Playwright Tests on Specific browser -
+
+npx playwright test --project=chromium
+
+
+
+
+Run Test in Headed Mode -
+
+npx playwright test --headed
+
+npx playwright test --headed --project=chromium
+
+
+Enable Playwright Reporter - Playwright Tutorial | In Built Reporters | List, Line, Dot, HTML,Blob, Json, Junit, Github Reporters
+
+npx playwright test --reporter=html
+
+
+Show Playwright Reporter - Playwright Tutorial | HTML Report with Screenshot, Videos, Retries and Trace
+
+npx playwright show-report
+
+
+Run Test with Specific tag -         Playwright Tutorial | Tags in Playwright | Tagging Tests
+
+ Playwright Tutorial | Flexible Test Execution: Running Tests with Either or Both Tags in Playwright
+
+                                
+
+npx playwright test --grep=@UAT
+
+
+Skip Test Run  with Specific tag -
+
+npx playwright test --grep-invert=@UAT
+
+
+Debug Playwright Test - Playwright Tutorial | Advanced Playwright Debugging Techniques using Playwright Inspector
+
+npx playwright test --debug
+
+
+Playwright Codegen - Playwright Tutorial | Codeless Automation | Playwright Test Generator | Record Test Script
+
+npx playwright codegen
+
+
+Record Playwright Trace - Playwright Tutorial |  Trace Viewer in Playwright
+
+npx playwright test --trace=on
+
+
+Run Last Failed Test/s - If any test fails its id get logged in .last-run.json file
+
+npx playwright test --last-failed
+
+
+Git Last changed File - Playwright Tutorial | Push Code to Github | Clone Repository
+
+                        Playwright Tutorial | Raise PR /Pull Request in Github | How to Create,  Review, Merge Pull Request
+
+npx playwright test  --only-changed
+
+
+Check Playwright version -
+
+npx playwright --version
+
+Or
+
+npx playwright -V
+
+
+Playwright CLI help -
+
+npx playwright --help
+
+Or
+
+npx playwright -h
+
+
+==============================================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+Playwright Test Runner Framework - Part 1 | Playwright Tutorial
+
+The Playwright Test Runner is a robust testing framework specifically designed for end-to-end testing (writing and running tests) of web applications using Playwright.
+
+
+Key Features of Playwright Test Runner:
+
+Cross Browser Testing
+Parallel Test Execution
+Built-in Assertions
+Auto-Wait Mechanism
+Test Fixtures
+Test Hooks
+Visual Testing
+Powerful CLI
+Flexible Configuration
+Rich Reporting
+
+An Automation Testing Framework is a structured approach or set of guidelines / rules for designing, creating, and executing automated test cases effectively. It serves as a foundation for writing test scripts, managing test data, and organizing test execution, ensuring Reusability , Maintainability, Scalability and consistency in the automation process.
+
+
+
+Playwright Framework Flowchart link - https://drive.google.com/file/d/11A2xfLkQQFC3bA3wckyrTMdN3GO1O0tm/view?usp=sharing
+
+Just download the HTML file from the given link and open it in your browser to view the diagram. Let me know if you face any issues! 😊
+
+
+
+
+
+
+Naming Convention in TypeScript / JavaScript - following a consistent naming convention improves code readability and maintainability. Here are the standard naming conventions for various elements.
+
+
+Item
+
+Casing Name
+
+Casing example
+
+Folder name
+
+kebab-casing
+
+components/,
+
+user-services/,
+
+data-models/
+
+camelCase (difficult to read in folders) ❌
+
+snake_case (inconsistent with JS/TS conventions) ❌
+
+UPPERCASE (hard to type and read) ❌
+
+spaces in names (causes CLI and path issues) ❌
+
+
+File name
+
+kabab-casing
+
+login-module.spec.ts
+
+Class File Name
+
+PascalCase (Same as class name)
+
+LoginPage.ts
+
+Class name
+
+PascalCase (Same as class file name)
+
+LoginPage{}
+
+Variable Name
+
+camelCase
+
+userName, name, age, employeeNumber
+
+Method Name
+
+camelCase
+
+openUrl, login, userService
+
+Data File
+
+kebab case or snake_case
+
+User-data.json, login-module-data.json
+
+Object name
+
+camelCase
+
+obj1, loginPageObj
+
+Import name
+
+camelCase
+
+import userService from "./user-service";
+
+Type Aliases
+
+PascalCase
+
+type UserDetails = { firstName: string; lastName: string; };
+
+Interface Name, Type Name
+
+PascalCase, Prefix with I (Optional, but commonly used in some projects)
+
+IUser, User, UserDetails
+
+Constant Name
+
+UPPER_CASE
+
+PI, MAX_AMOUNT
+
+JavaScript Object Keys defining properties
+
+camelCase
+
+const user = { firstName: "John", lastName: "Doe", age: 30 };
+
+JSON Response Keys
+
+snake_case
+
+{ "first_name": "John", "last_name": "Doe", "age": 30 }
+
+Saving JSON response into variable
+
+camelCase (Covert JSON snake_case into camelCase)
+
+firstName: apiResponse.first_name,
+
+const user = { firstName: apiResponse.first_name, lastName: apiResponse.last_name };
+
+Environment variable name or .env file key name
+
+UPPER_CASE
+
+Keep names descriptive and meaningful.
+Use a prefix for clarity (e.g., APP_, DB_, API_, etc.).
+Avoid spaces and special characters.
+Use quotes ("" or '') if the value contains spaces or special characters.
+Do not use quotes for numbers, booleans, or simple strings.
+
+APP_NAME=MyApplication
+
+APP_ENV=”development”
+
+FEATURE_FLAG_ENABLED=1 ENABLE_LOGGING=false
+
+APP_NAME="My Awesome App" DB_PASSWORD="p@ssw0rd!"
+
+CI (Azure DevOps Environment Variable  Name)
+
+UPPER_CASE
+
+SECRET_KEY, SCRIPT_KEY
+
+
+
+📽️ Video links are provided below in the exact order of the concepts used in the framework (Part 1) 🧩➡️📚. Follow step-by-step and learn as you go! 👨‍💻👩‍💻
+
+
+Installation of Playwright - https://youtu.be/rRil0fjDWxk
+
+Playwright configuration file playwright.config.ts - https://youtu.be/n5DPlGlQn_U
+
+HTML Report with Screenshot, Videos, Retries and Trace - https://youtu.be/o5JN_jP10Tk
+
+In Built Reporters | List, Line, Dot, HTML,Blob, Json, Junit, Github Reporters - https://youtu.be/Q04DGjjlkH4
+
+Allure Report in Playwright with Screenshot, Videos, Trace Viewer and Retries - https://youtu.be/n7ZziUey-jk
+
+Trace Viewer in Playwright - https://youtu.be/PBMWZfwnQ3E
+
+Page Object Model in Playwright | POM in Playwright - https://youtu.be/IvaPYWteABc
+
+Automatically Find Locator | Pick Locator | Playwright Tutorial - https://youtu.be/BTFXgcoRq94
+
+getBy methods in Playwright - https://youtu.be/Q_sU2k05r9E
+
+Locator Method using Selectors (Xpath, CSS Selector, Text, Id) - https://youtu.be/k3ttTwa8L_o
+
+Locator Method with Options (has, hasNot, hasText, hastNotText) - https://youtu.be/cFYYdTWMtUA
+
+Form Fill & Sequential Button Press | Playwright Tutorial - https://youtu.be/FJuMMWq_Vug
+
+Click, Double Click, Right Click and Programmatic Click - https://youtu.be/y0k1ez_tq0M
+
+Handle Radio button in Playwright | Playwright Tutorial - https://youtu.be/LznEq5lV-vU
+
+Handle Checkbox in Playwright - https://youtu.be/_rgbyBczkNg
+
+Handle Select Dropdown | Select one option - https://youtu.be/q22nB3-tpU4
+
+Handle Multi Select Dropdown | Playwright Tutorial - https://youtu.be/6Y2GauXm148
+
+Handle Dialogs or JavaScript Alerts | Alert, Confirm, Prompt | Playwright Tutorial - https://youtu.be/SPmdx5zA8A0
+
+Handle iFrame / Frame | Playwright Tutorial - https://youtu.be/82n8bSpDCQg
+
+Handle New Page | New Tab | Child Window | Playwright Tutorial - https://youtu.be/GIVk9zH1-Cw
+
+async / await in JS / TS & Page fixture in Playwright - https://youtu.be/hEmTT4FV3-Q
+
+Page Object Model in Playwright | POM in Playwright - https://youtu.be/IvaPYWteABc
+
+Understanding of Custom Fixtures - https://youtu.be/bSCiaWQx-Wo
+
+Page Object Models with Fixtures | POM + Fixtures - https://youtu.be/qyCPtbEztvw
+
+Execute Test in Multiple Environments with Playwright | Handle Multiple Env - https://youtu.be/c-TC9QEuMuo
+
+Top Playwright CLI Commands You Must Know! - https://youtu.be/VH7rOPGaZaA
+
+Encrypt and Decrypt Sensitive Data in Playwright Using CryptoJS - https://youtu.be/Csa0EdvM3Mg
+
+Save and Reuse Authentication State | Skip Login - https://youtu.be/CoXERxRPeik
+
+Assertions in Playwright | expect function - https://youtu.be/kqjyWGmckTo
+
+Hooks (beforeEach, afterEach, beforeAll, afterAll) - https://youtu.be/qjR02QLDz0w
+
+Fixtures over BeforeEach / AfterEach hooks - https://youtu.be/qNrt_2L-xnU
+
+Read Test data from JSON File | Parameterize Tests - https://youtu.be/8Xk48boYUJs
+
+UI Mode in Playwright - https://youtu.be/Qr2VO339Nsw
+
+Tags in Playwright | Tagging Tests - https://youtu.be/kTTK2qlefxw
+
+Test Annotations | Grouping using describe - https://youtu.be/rIuYrdV4Eb4
+
+Visual Testing in Playwright | Visually Compare Screenshot - https://youtu.be/O5AyMSxfFbg
+
+Raise PR /Pull Request in Github | How to Create,  Review, Merge Pull Request - https://youtu.be/avBLTJv3GLc
+
+Push Code to Github | Clone Repository - https://youtu.be/MGHjj59cwLA
+
+
+
+
+=================================================================================================
+
+ Playwright Test Runner Framework - Part 2 | Playwright Tutorial
+
+API Stands for Application Programming Interface.
+It is a set of Rules and Protocols that defines how 2 Software Programs or Systems can communicate with each other.
+API acts as Intermediary between 2 systems & allows them to exchange data  and functionality.
+API testing is crucial for ensuring the smooth functioning and overall quality of web applications that rely on Application Programming Interfaces (APIs).
+It checks if the API delivers the correct data in the expected format when provided with valid inputs.
+API Testing also involves invalid inputs to ensure the API handles errors gracefully and returns appropriate messages.
+
+
+
+
+📚 API-Related Video Links 🔗
+
+Here are all the API testing videos using Playwright, organized step-by-step for easy learning! 🚀👨‍💻👩‍💻
+
+
+🧪 Playwright API Testing Playlist:
+
+📺 https://www.youtube.com/playlist?list=PL83cimSRP5ZlwSHlydctQ2njy0nTtjpPZ
+
+
+                                Or
+
+
+Introduction of API With Playwright | Rest API  - https://youtu.be/BbgwxmnO_RA
+
+Get Call for API Testing with Playwright | Pass BaseURL and Headers - https://youtu.be/GrQiVGaYpWo
+
+Post Call For API Testing with Playwright | Playwright Tutorial - https://youtu.be/mIc4WP9Qxrg
+
+Put Call For API Testing with Playwright - https://youtu.be/DtYMRd7Bu4o
+
+Pass Request Body - Request Payload Using JSON file | Patch Call Introduction - https://youtu.be/7tYhNmeU0yY
+
+Delete Call For API Testing with Playwright - https://youtu.be/PhHR-ZEOVSA
+
+Fetch and Validate API Response headers in Playwright - https://youtu.be/SgKXJxxdd3I
+
+Basic Authentication Token for API Testing with Playwright - https://youtu.be/IZh2t8UAnjk
+
+
+=================================================================================================
+
+
+
+ Playwright Test Runner Framework - Part 3 | Playwright Tutorial
+What is CI/CD?
+
+CI (Continuous Integration): "It’s the practice of automating the integration of code changes from multiple contributors into a project / codebase."
+CD (Continuous Delivery/Deployment): "This takes it a step further by automating the delivery of the integrated code to production."
+
+CI Using Azure DevOps
+
+Azure DevOps is a cloud-based platform by Microsoft that provides tools for the entire software development lifecycle. It includes features like Azure Repos for code versioning, Azure Pipelines for Continuous Integration and Continuous Delivery (CI/CD), Azure Boards for project management, Azure Test Plans for testing, and Azure Artifacts for package management. It helps teams collaborate, automate workflows, and deploy applications efficiently.
+In Azure DevOps, a pipeline is a set of automated processes that help to build, test, and deploy code consistently across different environments. Pipelines automate the process of delivering software, ensuring continuous integration (CI) and continuous delivery (CD) practices are followed,
+It triggers automatically when new code is pushed to the repository, ensuring the codebase is always in a releasable state.
+
+🧾 What is a YAML file?
+
+A YAML file is a text file that uses a special format (YAML = YAML Ain't Markup Language) designed to be human-readable and easy for computers to parse.
+
+In CI/CD (e.g., GitHub Actions or Azure DevOps), a YAML file defines what to run, where to run it, when to run it, and how to configure it etc.
+
+
+Cron Pattern -
+
+MIN HOUR DAY MONTH DAY-OF-WEEK - 25 2 * * *
+
+Position
+
+Field
+
+Allowed Values
+
+Meaning
+
+1
+
+Minute
+
+0–59
+
+The minute of the hour
+
+2
+
+Hour
+
+0–23 (in UTC)
+
+The hour of the day (24-hour)
+
+3
+
+Day of Month
+
+1–31
+
+The day of the month
+
+4
+
+Month
+
+1–12 or JAN–DEC
+
+The month of the year
+
+5
+
+Day of Week
+
+0–6 or SUN–SAT (0 = Sunday)
+
+The day of the week
+
+
+
+==============================================================================================
+
+
+
+
+JavaScript / TypeScript,
+BDD Cucumber, DataBase Connectivity,
+BrowserStack Integration,
+Docker,
+Playwright with JavaScript
+Use of Crypto by node.js for Encryption and Decryption
+
+🔄 Automation using AI and MCP Servers
+
+                            
+
+Automation with AI
+
+               &
+
+MCP Servers
+
+
+
+
+
+
+TABLE OF CONTENTS
+
+
+Introduction | Automation using AI and MCP Servers        4
+
+What is AI Assistant | Model | Agent | MCP |  Automation using AI and MCP Servers        6
+
+Configure Github Copilot With Playwright MCP Server in VS Code        10
+
+Configure Github Copilot With Playwright MCP Server in Latest VS Code (June 2025 (version 1.102))        11
+
+Perform UI & Functional Automation Testing using GitHub Copilot with Playwright MCP Server in VS Code        15
+
+No-Code BDD Testing with Playwright MCP + Copilot (Step-by-Step Tutorial!)        17
+
+API Testing with Playwright MCP + Copilot in VS Code (Step-by-Step Guide for Beginners!)        18
+
+Configure Playwright MCP Server in Claude Desktop        20
+
+Perform AI-Powered Automation Testing with Playwright MCP & Claude 🔥        21
+
+No-Code BDD Testing with Playwright MCP + Anthropic Claude (Step-by-Step Tutorial!)        23
+
+API Testing with Playwright MCP + Anthropic Claude in (Step-by-Step Guide for Beginners!)        24
+
+Setup Playwright MCP Server in Cursor 🔥 | AI-Powered Test Automation from Scratch        26
+
+Build Playwright Test Framework in 5 Minutes | MCP Server + VS Code + GitHub Copilot        27
+
+browser_navigate Tool in Playwright MCP Server        29
+
+browser_click Tool in Playwright MCP Server        29
+
+browser_type Tool in Playwright MCP Server        30
+
+browser_fill_form Tool in Playwright MCP Server        31
+
+browser_press_key Tool in Playwright MCP Server        31
+
+browser_select_option Tool in Playwright MCP Server        32
+
+browser_hover Tool in Playwright MCP Server        32
+
+browser_drag Tool in Playwright MCP Server        33
+
+browser_handle_dialog Tool in Playwright MCP Server        33
+
+browser_file_upload Tool in Playwright MCP Server        33
+
+browser_tabs tool in Playwright MCP Server        34
+
+browser_resize tool in Playwright MCP Server        35
+
+browser_navigate_back tool in Playwright MCP Server        35
+
+Take screenshot with Playwright MCP | MCP Server + VS Code + GitHub Copilot        36
+
+Playwright Agents EXPLAINED: Master the 🧠 Planner Agent to Auto-Generate Test Plans | Full Tutorial        37
+
+Playwright Test Agents  - Generator        39
+
+Playwright Test Agents -  Healer        40
